@@ -37,3 +37,19 @@ There are some cases where ValheimServerGUI cannot accurately match up a player'
 To fix a mismatched name, click "View Player Details..." for the affects players, and add/remove character names as needed. The next time the players join the server, the app will prefer to match them up to a name that's already in that player's list.
 
 To avoid this entirely, have each player join your server one at a time - specifically, make sure there are no two players in the "Joining" status at the same time. Once ValheimServerGUI is able to match up a Character Name / Steam ID confidently, it will remember this for future sessions so that it's less likely to happen again.
+
+## ValheimServerGUI isn't correctly displaying my World Modifiers
+
+To understand why this happens, you should first know that [World Modifiers](https://valheim.fandom.com/wiki/World_Modifiers) can be set one of two different ways:
+
+* When you set them in-game, Valheim saves the modifiers directly to your **world file**.
+* When you set them on a server, the modifiers are passed to the server as **command-line options**.
+
+When you set world modifiers in VSG, you're simply telling it to pass command-line options when the server starts up. These command-line options will **override** any options that are already saved to the world file.
+
+However, there is a problem! If, for example, you have set `Death Penalty: Normal` in VSG, but set `Death Penalty: Hard` in Valheim (saved to the world file), then you will ultimately get `Death Penalty: Hard` when the server launches. This happens because:
+
+1. There is **no command-line option** for "Normal" values. The only way to set a modifier to its "Normal" value on server startup is to not set it at all.
+2. A workaround might be for VSG to read what modifiers are already set on the world, and to pass the same values (if they are not "Normal") to the command-line. However, this would require VSG to be able to **parse the world file**, which it currently cannot do.
+
+For now, the recommendation is to **reset all world modifiers to Normal** within Valheim if you want to manage them through VSG instead. If you know how to solve either of these problems, please [let me know on Discord](https://discord.com/invite/HBsNJTY)!
